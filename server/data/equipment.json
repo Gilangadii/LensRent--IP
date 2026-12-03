@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Sony A7 III Body Only",
+    "category": "Camera",
+    "description": "Kamera full-frame mirrorless 24.2MP, perekaman video 4K HDR, sangat andal di kondisi low-light. Termasuk 2 baterai NP-FZ100, dual charger, strap, dan tas kamera.",
+    "pricePerDay": 250000,
+    "imgUrl": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  },
+  {
+    "name": "Fujifilm X100V Silver",
+    "category": "Camera",
+    "description": "Kamera compact premium dengan lensa tetap 23mm f/2, film simulation klasik Fuji, ideal untuk street photography dan travel vlog ringan. Termasuk baterai cadangan dan UV filter.",
+    "pricePerDay": 220000,
+    "imgUrl": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  },
+  {
+    "name": "Sigma 35mm f/1.4 DG DN Art (Sony E)",
+    "category": "Lens",
+    "description": "Lensa prime wide-angle bukaan besar f/1.4 dengan ketajaman tinggi dan bokeh halus, cocok untuk portrait, wedding, maupun cinematic video malam hari. Termasuk lens hood & pouch.",
+    "pricePerDay": 150000,
+    "imgUrl": "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  },
+  {
+    "name": "Sony FE 24-70mm f/2.8 GM II",
+    "category": "Lens",
+    "description": "Lensa zoom standar serbaguna kelas profesional untuk foto produk, event, dan liputan dokumenter. Autofokus cepat dan ringan dengan bukaan konstan f/2.8.",
+    "pricePerDay": 200000,
+    "imgUrl": "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  },
+  {
+    "name": "DJI Mini 4 Pro Fly More Combo",
+    "category": "Drone",
+    "description": "Drone ringan di bawah 249g dengan kamera 4K/60fps HDR vertikal, sensor penghindar rintangan 360 derajat, 3 baterai intelligent flight, dan remote RC-2 berlayar.",
+    "pricePerDay": 300000,
+    "imgUrl": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  },
+  {
+    "name": "Godox SL60W LED Video Light Kit",
+    "category": "Lighting",
+    "description": "Lampu studio continuous 60W daylight 5600K dengan CRI 95+, sangat cocok untuk pembuatan konten YouTube, wawancara indoor, dan foto produk. Termasuk softbox 60x90cm & light stand.",
+    "pricePerDay": 100000,
+    "imgUrl": "https://images.unsplash.com/photo-1527011046414-4781f1f94f8c?auto=format&fit=crop&w=800&q=80",
+    "status": "Available",
+    "rentDays": 0,
+    "orderId": null,
+    "rentedBy": null
+  }
+]

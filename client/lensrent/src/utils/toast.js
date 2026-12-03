@@ -1,6 +1,6 @@
 import Toastify from 'toastify-js'
 
-export function showErrorToast(message) {
+function showToast(message, backgroundColor) {
   Toastify({
     text: message,
     duration: 4000,
@@ -9,9 +9,17 @@ export function showErrorToast(message) {
     position: 'right',
     stopOnFocus: true,
     style: {
-      background: '#a44d3e',
+      background: backgroundColor,
       borderRadius: '8px',
       color: '#ffffff',
     },
   }).showToast()
+}
+
+export function showErrorToast(message) {
+  showToast(message, '#a44d3e')
+}
+
+export function showSuccessToast(message) {
+  showToast(message, '#487553')
 }

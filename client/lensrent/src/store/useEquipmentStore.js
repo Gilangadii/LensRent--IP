@@ -150,7 +150,7 @@ const useEquipmentStore = create(
       }
     },
 
-    rentEquipment: async (id, rentDays) => {
+    rentEquipment: async (id, rentDays, { silentPending = false } = {}) => {
       set({ loading: true, error: '' }, false, 'equipment/rentPending')
       try {
         const { data } = await axios.patch(`${BASE_URL}/equipments/${id}/rent`, { rentDays }, {
@@ -163,6 +163,10 @@ const useEquipmentStore = create(
         return data
       } catch (error) {
         const message = getErrorMessage(error, 'Gagal menyewa unit.')
+        if (silentPending && message === 'Payment has not been completed') {
+          set({ loading: false }, false, 'equipment/rentPaymentPending')
+          return null
+        }
         set({ error: message, loading: false }, false, 'equipment/rentFailed')
         showErrorToast(message)
         throw error

@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useEquipmentStore from '../store/useEquipmentStore.js'
-import { showErrorToast } from '../utils/toast.js'
+import { showErrorToast, showSuccessToast } from '../utils/toast.js'
 
 function EquipmentCard({ equipment }) {
   const navigate = useNavigate()
   const [showRentModal, setShowRentModal] = useState(false)
   const [rentDays, setRentDays] = useState(1)
   const [paymentLoading, setPaymentLoading] = useState(false)
+  const paymentPollingRef = useRef(null)
+  const paymentRequestRef = useRef(false)
+  const paymentConfirmedRef = useRef(false)
   const deleteEquipment = useEquipmentStore((state) => state.deleteEquipment)
   const createMidtransToken = useEquipmentStore((state) => state.createMidtransToken)
   const rentEquipment = useEquipmentStore((state) => state.rentEquipment)
@@ -21,6 +24,45 @@ function EquipmentCard({ equipment }) {
     maximumFractionDigits: 0,
   }).format(amount)
 
+  function stopPaymentPolling() {
+    if (paymentPollingRef.current) {
+      window.clearInterval(paymentPollingRef.current)
+      paymentPollingRef.current = null
+    }
+  }
+
+  useEffect(() => () => {
+    if (paymentPollingRef.current) {
+      window.clearInterval(paymentPollingRef.current)
+    }
+  }, [])
+
+  async function checkPaymentStatus(silentPending = false) {
+    if (paymentConfirmedRef.current || paymentRequestRef.current) return
+    paymentRequestRef.current = true
+
+    try {
+      const result = await rentEquipment(equipment.id, rentDays, { silentPending })
+      if (!result || paymentConfirmedRef.current) return
+
+      paymentConfirmedRef.current = true
+      stopPaymentPolling()
+      if (window.snap?.hide) window.snap.hide()
+      showSuccessToast(`Pembayaran berhasil! ${equipment.name} sudah masuk ke My Rentals.`)
+    } catch {
+      stopPaymentPolling()
+    } finally {
+      paymentRequestRef.current = false
+    }
+  }
+
+  function startPaymentPolling() {
+    if (paymentPollingRef.current || paymentConfirmedRef.current) return
+    paymentPollingRef.current = window.setInterval(() => {
+      checkPaymentStatus(true)
+    }, 5000)
+  }
+
   async function handlePayment() {
     setPaymentLoading(true)
     try {
@@ -33,15 +75,12 @@ function EquipmentCard({ equipment }) {
       }
 
       window.snap.pay(snapToken, {
-        onSuccess: async () => {
-          try {
-            await rentEquipment(equipment.id, rentDays)
-          } catch { return }
-        },
+        onSuccess: () => checkPaymentStatus(true),
         onPending: () => {
-          alert('Menunggu pembayaran Anda diselesaikan.')
+          startPaymentPolling()
         },
         onError: () => {
+          stopPaymentPolling()
           showErrorToast('Pembayaran gagal diproses.')
         },
       })

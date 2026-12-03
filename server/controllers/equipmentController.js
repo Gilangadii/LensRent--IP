@@ -27,17 +27,19 @@ class EquipmentController {
   }
 
   static async create(req, res, next) {
+    const { name, category, description, pricePerDay, imgUrl } = req.body;
     try {
-      const equipment = await Equipment.create(req.body);
+      const equipment = await Equipment.create({ name, category, description, pricePerDay, imgUrl });
       res.status(201).json(equipment);
     } catch (err) { next(err); }
   }
 
   static async update(req, res, next) {
+    const { name, category, description, pricePerDay, imgUrl } = req.body;
     try {
       const equipment = await Equipment.findByPk(req.params.id);
       if (!equipment) throw { name: 'NotFound' };
-      await equipment.update(req.body);
+      await equipment.update({ name, category, description, pricePerDay, imgUrl });
       res.status(200).json(equipment);
     } catch (err) { next(err); }
   }
@@ -96,7 +98,9 @@ class EquipmentController {
 
       await equipment.update({ orderId });
       res.status(200).json({ snapToken: transaction.token, orderId });
-    } catch (err) { next(err); }
+    } catch (err) { 
+      next(err); 
+    }
   }
 
   static async rent(req, res, next) {
